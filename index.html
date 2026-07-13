@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Call Center Simulation - Hyper Premium V4</title>
+
+  <!-- CSS FILE -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="wrap">
+
+    <header>  
+      <div class="brand">
+        <div class="logo">CC</div>
+        <div>
+          <div class="title">Call Center Simulation</div>
+          <div class="subtitle">Priority Queue • Hyper-Premium V4</div>
+        </div>
+      </div>
+
+      <div class="metrics" aria-hidden="true">
+        <div class="metric card"><div id="total" class="metric-value">0</div><div class="metric-label">To tal</div></div>
+        <div class="metric card"><div id="inqueue" class="metric-value">0</div><div class="metric-label">In Queue</div></div>
+        <div class="metric card"><div id="completed" class="metric-value">0</div><div class="metric-label">Completed</div></div>
+        <div class="metric card"><div id="active" class="metric-value">0</div><div class="metric-label">Active Agents</div></div>
+      </div>
+    </header>
+
+    <div class="left">
+
+      <section class="card control-card">
+        <h3>Add Caller</h3>
+
+        <form id="addForm">
+          <label>Name</label>
+          <input type="text" id="name" required placeholder="e.g. Priya Sharma">
+
+          <label>Phone Number</label>
+          <input type="text" id="phone" required placeholder="+91 98765 43210">
+
+          <label>Priority Level</label>
+          <select id="priority">
+            <option value="1">VIP - Highest</option>
+            <option value="2">Premium - Medium</option>
+            <option value="3" selected>Normal - Standard</option>
+          </select>
+
+          <div class="buttons">
+            <button class="btn" type="submit">Add to Queue</button>
+            <button id="startBtn" class="btn ghost" type="button">Start / Stop</button>
+            <button id="resetBtn" class="btn ghost" type="button">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card queue-card">
+        <h3>Call Queue</h3>
+        <div id="queue" class="queue-list">No callers in queue</div>
+      </section>
+
+      <section class="card quick-controls">
+        <h3>Simulation Control</h3>
+        <div class="inline-actions">
+          <button id="startBtn2" class="btn">Start Simulation</button>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="right">
+
+      <div class="agent card agent-card" id="agent1">
+        <div class="agent-head">
+          <h4>Agent 1 <span id="agent1state" class="state">Idle</span></h4>
+          <div class="agent-badge">A1</div>
+        </div>
+
+        <div class="agent-body">
+          <div class="caller-info">
+            <div><b>Caller:</b> <span id="a1caller">-</span></div>
+            <div><b>Phone:</b> <span id="a1phone">-</span></div>
+            <div><b>Priority:</b> <span id="a1priority">-</span></div>
+          </div>
+
+          <div class="agent-status-row">
+            <div class="waveform" id="wave1" aria-hidden="true">
+              <div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div><div class="bar b5"></div>
+            </div>
+
+            <div class="circular-timer">
+              <svg class="progress-ring" width="64" height="64">
+                <circle class="progress-ring__bg" stroke="rgba(255,255,255,0.06)" stroke-width="6" fill="transparent" r="28" cx="32" cy="32"></circle>
+                <circle class="progress-ring__progress" stroke="#7c3aed" stroke-width="6" stroke-linecap="round" fill="transparent" r="28" cx="32" cy="32" stroke-dasharray="176" stroke-dashoffset="176"></circle>
+              </svg>
+              <div id="a1time" class="time-label">0:00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="agent card agent-card" id="agent2">
+        <div class="agent-head">
+          <h4>Agent 2 <span id="agent2state" class="state">Idle</span></h4>
+          <div class="agent-badge">A2</div>
+        </div>
+
+        <div class="agent-body">
+          <div class="caller-info">
+            <div><b>Caller:</b> <span id="a2caller">-</span></div>
+            <div><b>Phone:</b> <span id="a2phone">-</span></div>
+            <div><b>Priority:</b> <span id="a2priority">-</span></div>
+          </div>
+
+          <div class="agent-status-row">
+            <div class="waveform" id="wave2" aria-hidden="true">
+              <div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div><div class="bar b5"></div>
+            </div>
+
+            <div class="circular-timer">
+              <svg class="progress-ring" width="64" height="64">
+                <circle class="progress-ring__bg" stroke="rgba(255,255,255,0.06)" stroke-width="6" fill="transparent" r="28" cx="32" cy="32"></circle>
+                <circle class="progress-ring__progress" stroke="#3b82f6" stroke-width="6" stroke-linecap="round" fill="transparent" r="28" cx="32" cy="32" stroke-dasharray="176" stroke-dashoffset="176"></circle>
+              </svg>
+              <div id="a2time" class="time-label">0:00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card logCard">
+        <h3>Activity Log</h3>
+        <div id="log" class="log"></div>
+      </div>
+
+    </aside>
+
+  </liv>
+
+  <!-- JS FILE -->
+  <script src="app.js"></script>
+</body>
+</html>
